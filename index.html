@@ -265,14 +265,7 @@ function getOfflineImage(word) {
 
     const icon =
         vocabularyIcons[word] || "❓";
-
-    const safeWord =
-        String(word)
-            .replace(/&/g, "&amp;")
-            .replace(/</g, "&lt;")
-            .replace(/>/g, "&gt;");
-
-    const safeIcon =
+const safeIcon =
         String(icon)
             .replace(/&/g, "&amp;")
             .replace(/</g, "&lt;")
@@ -288,14 +281,6 @@ function getOfflineImage(word) {
                   font-size="190"
                   font-family="Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif">
                 ${safeIcon}
-            </text>
-            <text x="500" y="515"
-                  text-anchor="middle"
-                  font-size="58"
-                  font-weight="800"
-                  font-family="Arial, sans-serif"
-                  fill="#12344d">
-                ${safeWord}
             </text>
         </svg>
     `;
@@ -1727,14 +1712,7 @@ function getOfflineImage(word) {
 
     const icon =
         vocabularyIcons[word] || "❓";
-
-    const safeWord =
-        String(word)
-            .replace(/&/g, "&amp;")
-            .replace(/</g, "&lt;")
-            .replace(/>/g, "&gt;");
-
-    const safeIcon =
+const safeIcon =
         String(icon)
             .replace(/&/g, "&amp;")
             .replace(/</g, "&lt;")
@@ -1750,14 +1728,6 @@ function getOfflineImage(word) {
                   font-size="190"
                   font-family="Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif">
                 ${safeIcon}
-            </text>
-            <text x="500" y="515"
-                  text-anchor="middle"
-                  font-size="58"
-                  font-weight="800"
-                  font-family="Arial, sans-serif"
-                  fill="#12344d">
-                ${safeWord}
             </text>
         </svg>
     `;
