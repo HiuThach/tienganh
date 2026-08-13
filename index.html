@@ -1622,12 +1622,25 @@ const vietnameseWords = {"Apple": "Quả táo", "Banana": "Quả chuối", "Oran
 ===================================================== */
 
 /*
-   XÓA DỮ LIỆU ẢNH/TỪ TỰ THÊM CŨ.
-   Bản này bắt đầu sạch để không còn ảnh cũ.
+   LƯU VÀ KHÔI PHỤC TỪ ĐÃ THÊM
+   Không được xóa localStorage khi mở lại trang.
 */
-localStorage.removeItem("myVocabulary");
-
 let userWords = [];
+
+try {
+    const savedWords = localStorage.getItem("myVocabulary");
+
+    if (savedWords) {
+        const parsedWords = JSON.parse(savedWords);
+
+        if (Array.isArray(parsedWords)) {
+            userWords = parsedWords;
+        }
+    }
+} catch (error) {
+    console.error("Không thể đọc dữ liệu từ vựng đã lưu:", error);
+    userWords = [];
+}
 
 
 /* =====================================================
@@ -2647,15 +2660,18 @@ function saveNewWord() {
             });
 
 
-            localStorage.setItem(
-
-                "myVocabulary",
-
-                JSON.stringify(
-                    userWords
-                )
-
-            );
+            try {
+                localStorage.setItem(
+                    "myVocabulary",
+                    JSON.stringify(userWords)
+                );
+            } catch (error) {
+                console.error("Không thể lưu từ vựng:", error);
+                alert(
+                    "Không thể lưu từ này vào trình duyệt. Ảnh có thể quá lớn hoặc bộ nhớ trình duyệt đã đầy."
+                );
+                return;
+            }
 
 
             alert(
