@@ -1872,6 +1872,69 @@ function getWrongAnswers(
 
 
 /* =====================================================
+   PHÁT ÂM TIẾNG ANH
+   Nhấn vào đáp án sẽ tự động đọc từ.
+   Không thêm nút loa.
+===================================================== */
+
+function speakEnglishWord(word) {
+
+    if (!("speechSynthesis" in window)) {
+        return;
+    }
+
+    const text = String(word || "").trim();
+
+    if (!text) {
+        return;
+    }
+
+    // Dừng âm đang đọc trước đó để tránh chồng âm.
+    window.speechSynthesis.cancel();
+
+    const utterance =
+        new SpeechSynthesisUtterance(text);
+
+    // Ưu tiên giọng tiếng Anh.
+    utterance.lang = "en-US";
+
+    // Tốc độ vừa phải để dễ nghe khi học từ vựng.
+    utterance.rate = 0.82;
+    utterance.pitch = 1;
+    utterance.volume = 1;
+
+    // Nếu thiết bị có giọng English thì ưu tiên giọng đó.
+    const voices =
+        window.speechSynthesis.getVoices();
+
+    const englishVoice =
+        voices.find(
+            voice =>
+                /^en-US$/i.test(voice.lang)
+        ) ||
+        voices.find(
+            voice =>
+                /^en-/i.test(voice.lang)
+        );
+
+    if (englishVoice) {
+        utterance.voice = englishVoice;
+        utterance.lang = englishVoice.lang;
+    }
+
+    window.speechSynthesis.speak(
+        utterance
+    );
+}
+
+// Một số trình duyệt tải danh sách giọng đọc sau khi trang mở.
+if ("speechSynthesis" in window) {
+    window.speechSynthesis.onvoiceschanged =
+        function() {};
+}
+
+
+/* =====================================================
    LOAD QUESTION
 ===================================================== */
 
@@ -2004,6 +2067,10 @@ function loadQuestion() {
 
                     if (answered)
                         return;
+
+
+                    // Nhấn đáp án là đọc ngay từ tiếng Anh.
+                    speakEnglishWord(answer);
 
 
                     document
