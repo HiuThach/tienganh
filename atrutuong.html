@@ -1,0 +1,3015 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+<title>English Vocabulary</title>
+
+<style>
+
+/* =====================================================
+   RESET
+===================================================== */
+
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html {
+    width: 100%;
+    height: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    margin: 0;
+
+    width: 100%;
+
+    min-height: 100dvh;
+
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "SF Pro Display",
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    color: white;
+
+    background:
+        radial-gradient(
+            circle at 15% 10%,
+            #123c62,
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 90% 90%,
+            #174c3b,
+            transparent 30%
+        ),
+        #06101c;
+
+    overflow-x: hidden;
+}
+
+
+/* =====================================================
+   GAME
+===================================================== */
+
+.game {
+
+    width: 100%;
+
+    min-height: 100dvh;
+
+    padding:
+        calc(12px + env(safe-area-inset-top))
+        13px
+        calc(18px + env(safe-area-inset-bottom))
+        13px;
+
+    background:
+        rgba(5,18,31,.97);
+}
+
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.header {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: stretch;
+
+    gap: 11px;
+
+    margin-bottom: 12px;
+}
+
+.title {
+
+    text-align: center;
+
+    color: #50dcff;
+
+    font-size: 20px;
+
+    line-height: 1.2;
+
+    font-weight: 800;
+
+    letter-spacing: .5px;
+}
+
+
+/* =====================================================
+   HEADER BUTTONS
+===================================================== */
+
+.header-buttons {
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr 1fr;
+
+    gap: 7px;
+
+    width: 100%;
+}
+
+.header-btn {
+
+    min-height: 43px;
+
+    padding: 7px 4px;
+
+    border-radius: 9px;
+
+    border:
+        1px solid #1685a8;
+
+    background: #0c2538;
+
+    color: #65ddff;
+
+    font-size: 10.5px;
+
+    line-height: 1.15;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    touch-action: manipulation;
+
+    transition: .2s;
+}
+
+.header-btn:active {
+
+    transform: scale(.96);
+
+    background: #075d79;
+}
+
+
+/* =====================================================
+   PROGRESS TEXT
+===================================================== */
+
+.progress {
+
+    text-align: center;
+
+    color: #9bb7c7;
+
+    font-size: 14px;
+
+    margin-top: 3px;
+
+    margin-bottom: 6px;
+}
+
+.progress b {
+
+    color: #54dcff;
+
+    font-size: 15px;
+}
+
+
+/* =====================================================
+   PROGRESS BAR
+===================================================== */
+
+.progress-bar {
+
+    width: 100%;
+
+    height: 6px;
+
+    background: #142536;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    margin-bottom: 14px;
+}
+
+.progress-fill {
+
+    height: 100%;
+
+    width: 1%;
+
+    background:
+        linear-gradient(
+            90deg,
+            #00aaff,
+            #00ffcc
+        );
+
+    box-shadow:
+        0 0 10px #00cfff;
+
+    transition:
+        width .4s ease;
+}
+
+
+/* =====================================================
+   NGHĨA TIẾNG VIỆT
+===================================================== */
+
+function getVietnameseMeaning(word) {
+
+    const custom =
+        userWords.find(
+            item =>
+                item.word.toLowerCase()
+                ===
+                word.toLowerCase()
+        );
+
+    if (custom && custom.meaning) {
+
+        return custom.meaning;
+
+    }
+
+    return vietnameseWords[word] || "";
+
+}
+
+
+/* =====================================================
+   HÌNH MINH HỌA OFFLINE
+   Xóa toàn bộ ảnh cũ và dùng hình minh họa rõ ràng.
+===================================================== */
+
+const vocabularyIcons = {"Apple": "🍎", "Banana": "🍌", "Orange": "🍊", "Mango": "🥭", "Watermelon": "🍉", "Strawberry": "🍓", "Grape": "🍇", "Pineapple": "🍍", "Lemon": "🍋", "Coconut": "🥥", "Cat": "🐱", "Dog": "🐶", "Horse": "🐴", "Cow": "🐮", "Pig": "🐷", "Chicken": "🐔", "Rabbit": "🐰", "Lion": "🦁", "Tiger": "🐯", "Elephant": "🐘", "Car": "🚗", "Bus": "🚌", "Bicycle": "🚲", "Motorcycle": "🏍️", "Train": "🚆", "Airplane": "✈️", "Boat": "⛵", "Truck": "🚚", "Taxi": "🚕", "Helicopter": "🚁", "House": "🏠", "School": "🏫", "Hospital": "🏥", "Office": "🏢", "Factory": "🏭", "Restaurant": "🍽️", "Hotel": "🏨", "Airport": "🛫", "Library": "📚", "Supermarket": "🛒", "Book": "📖", "Pen": "🖊️", "Pencil": "✏️", "Computer": "🖥️", "Laptop": "💻", "Phone": "📱", "Camera": "📷", "Television": "📺", "Clock": "🕐", "Keyboard": "⌨️", "Coffee": "☕", "Tea": "🍵", "Milk": "🥛", "Water": "💧", "Juice": "🧃", "Bread": "🍞", "Rice": "🍚", "Egg": "🥚", "Meat": "🥩", "Fish": "🐟", "Table": "🪑", "Chair": "🪑", "Bed": "🛏️", "Door": "🚪", "Window": "🪟", "Lamp": "💡", "Sofa": "🛋️", "Mirror": "🪞", "Cup": "🥤", "Bottle": "🍼", "Shirt": "👕", "T-shirt": "👕", "Pants": "👖", "Shoes": "👟", "Hat": "🧢", "Jacket": "🧥", "Dress": "👗", "Socks": "🧦", "Glasses": "👓", "Bag": "👜", "Sun": "☀️", "Moon": "🌙", "Star": "⭐", "Cloud": "☁️", "Rain": "🌧️", "Snow": "❄️", "Tree": "🌳", "Flower": "🌸", "Mountain": "⛰️", "River": "🏞️", "Doctor": "👨‍⚕️", "Teacher": "👩‍🏫", "Engineer": "👷", "Driver": "🚗", "Police": "👮", "Farmer": "👨‍🌾", "Chef": "👨‍🍳", "Worker": "👷", "Student": "🎒", "Manager": "👔"};
+
+function getOfflineImage(word) {
+
+    const icon =
+        vocabularyIcons[word] || "❓";
+
+    const safeWord =
+        String(word)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;");
+
+    const safeIcon =
+        String(icon)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;");
+
+    const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg"
+             width="1000" height="600" viewBox="0 0 1000 600">
+            <rect width="1000" height="600" rx="28" fill="#eaf7ff"/>
+            <circle cx="500" cy="260" r="190" fill="#ffffff"/>
+            <text x="500" y="325"
+                  text-anchor="middle"
+                  font-size="190"
+                  font-family="Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif">
+                ${safeIcon}
+            </text>
+            <text x="500" y="515"
+                  text-anchor="middle"
+                  font-size="58"
+                  font-weight="800"
+                  font-family="Arial, sans-serif"
+                  fill="#12344d">
+                ${safeWord}
+            </text>
+        </svg>
+    `;
+
+    return "data:image/svg+xml;charset=UTF-8," +
+        encodeURIComponent(svg);
+}
+
+
+/* =====================================================
+   IMAGE
+===================================================== */
+
+.image-box {
+
+    width: 100%;
+
+    height: 235px;
+
+    border-radius: 15px;
+
+    overflow: hidden;
+
+    background: #101b27;
+
+    border:
+        1px solid
+        rgba(255,255,255,.08);
+
+    position: relative;
+}
+
+.image-box img {
+
+    display: block;
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+    background: #eaf7ff;
+
+    user-select: none;
+
+    -webkit-user-drag: none;
+}
+
+
+/* =====================================================
+   TIẾNG VIỆT DƯỚI HÌNH
+===================================================== */
+
+.vietnamese-meaning {
+
+    min-height: 34px;
+
+    margin-top: 8px;
+
+    text-align: center;
+
+    color: #ffd95a;
+
+    font-size: 20px;
+
+    line-height: 1.25;
+
+    font-weight: 800;
+
+    text-shadow:
+        0 1px 8px rgba(255,210,60,.18);
+}
+
+
+/* =====================================================
+   QUESTION
+===================================================== */
+
+.question {
+
+    text-align: center;
+
+    margin:
+        13px
+        0;
+
+    font-size: 19px;
+
+    font-weight: 600;
+
+    color: #dff9ff;
+}
+
+
+/* =====================================================
+   ANSWERS
+===================================================== */
+
+.answers {
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 9px;
+
+    width: 100%;
+}
+
+.answer {
+
+    min-height: 62px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+    padding:
+        9px
+        7px;
+
+    border-radius: 11px;
+
+    border:
+        1px solid #294b60;
+
+    background: #0d2134;
+
+    color: white;
+
+    font-size: 16px;
+
+    font-weight: 600;
+
+    line-height: 1.2;
+
+    cursor: pointer;
+
+    touch-action: manipulation;
+
+    user-select: none;
+
+    transition:
+        transform .15s,
+        background .15s,
+        border .15s;
+}
+
+.answer:active {
+
+    transform: scale(.96);
+}
+
+.answer.selected {
+
+    background: #075d79;
+
+    border-color: #00dfff;
+
+    box-shadow:
+        0 0 15px
+        rgba(0,220,255,.35);
+}
+
+.answer.correct-answer {
+
+    background: #075d3c;
+
+    border-color: #00ff91;
+
+    color: #8dffca;
+
+    box-shadow:
+        0 0 15px
+        rgba(0,255,145,.3);
+}
+
+.answer.wrong-answer {
+
+    background: #641f2c;
+
+    border-color: #ff4f6d;
+
+    color: #ffb2be;
+}
+
+
+/* =====================================================
+   RESULT
+===================================================== */
+
+.result {
+
+    min-height: 34px;
+
+    margin-top: 10px;
+
+    text-align: center;
+
+    font-size: 19px;
+
+    font-weight: 800;
+
+    line-height: 1.25;
+}
+
+.correct {
+
+    color: #00ff91;
+
+    animation:
+        correctEffect .6s ease;
+}
+
+.wrong {
+
+    color: #ff5570;
+
+    animation:
+        wrongEffect .45s ease;
+}
+
+
+/* =====================================================
+   CHECK / NEXT
+===================================================== */
+
+.buttons {
+
+    width: 100%;
+
+    display: flex;
+
+    justify-content: center;
+
+    margin-top: 10px;
+}
+
+.buttons button {
+
+    width: 100%;
+
+    min-height: 52px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    font-size: 17px;
+
+    font-weight: 800;
+
+    cursor: pointer;
+
+    touch-action: manipulation;
+}
+
+.check {
+
+    background:
+        linear-gradient(
+            135deg,
+            #009fe3,
+            #00c8ff
+        );
+
+    color: white;
+
+    box-shadow:
+        0 5px 15px
+        rgba(0,180,255,.2);
+}
+
+.next {
+
+    display: none;
+
+    background:
+        linear-gradient(
+            135deg,
+            #00a966,
+            #00d984
+        );
+
+    color: white;
+
+    box-shadow:
+        0 5px 15px
+        rgba(0,210,120,.2);
+}
+
+.buttons button:active {
+
+    transform: scale(.97);
+}
+
+
+/* =====================================================
+   SCORE
+===================================================== */
+
+.score-info {
+
+    margin-top: 10px;
+
+    text-align: center;
+
+    color: #8ba7b8;
+
+    font-size: 13px;
+}
+
+.score-info b {
+
+    color: #54dcff;
+}
+
+
+/* =====================================================
+   MODAL
+===================================================== */
+
+.modal {
+
+    position: fixed;
+
+    inset: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    background:
+        rgba(0,0,0,.82);
+
+    display: none;
+
+    justify-content: center;
+
+    align-items: flex-end;
+
+    z-index: 1000;
+
+    padding-bottom:
+        env(safe-area-inset-bottom);
+}
+
+
+/* =====================================================
+   MODAL BOX
+===================================================== */
+
+.modal-box {
+
+    width: 100%;
+
+    max-width: 100%;
+
+    max-height: 90dvh;
+
+    overflow-y: auto;
+
+    padding:
+        22px
+        18px
+        20px;
+
+    border-radius:
+        22px
+        22px
+        0
+        0;
+
+    background: #0a1b2d;
+
+    border:
+        1px solid
+        rgba(0,210,255,.35);
+
+    box-shadow:
+        0 -10px 40px
+        rgba(0,0,0,.5);
+}
+
+.modal-box h2 {
+
+    margin:
+        0
+        0
+        20px;
+
+    text-align: center;
+
+    color: #55ddff;
+
+    font-size: 21px;
+}
+
+
+/* =====================================================
+   FORM
+===================================================== */
+
+.form-group {
+
+    margin-bottom: 18px;
+}
+
+.form-group label {
+
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: #a9c9d8;
+
+    font-size: 14px;
+}
+
+.form-group input[type="text"] {
+
+    width: 100%;
+
+    height: 48px;
+
+    padding:
+        0
+        13px;
+
+    border-radius: 10px;
+
+    border:
+        1px solid #315268;
+
+    background: #071522;
+
+    color: white;
+
+    font-size: 16px;
+
+    outline: none;
+}
+
+.form-group input[type="text"]:focus {
+
+    border-color: #00dfff;
+
+    box-shadow:
+        0 0 10px
+        rgba(0,220,255,.2);
+}
+
+.form-group input[type="file"] {
+
+    width: 100%;
+
+    color: #aaa;
+
+    font-size: 14px;
+
+    padding: 8px 0;
+}
+
+.preview {
+
+    width: 100%;
+
+    height: 180px;
+
+    object-fit: cover;
+
+    border-radius: 10px;
+
+    margin-top: 8px;
+
+    display: none;
+
+    border:
+        1px solid #315268;
+}
+
+
+/* =====================================================
+   MODAL BUTTONS
+===================================================== */
+
+.modal-buttons {
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 10px;
+
+    margin-top: 20px;
+}
+
+.modal-buttons button {
+
+    min-height: 50px;
+
+    border-radius: 11px;
+
+    font-size: 15px;
+}
+
+.cancel {
+
+    background: #263746;
+
+    color: white;
+}
+
+.save {
+
+    background: #00b878;
+
+    color: white;
+}
+
+
+/* =====================================================
+   WORD LIST
+===================================================== */
+
+.word-list {
+
+    max-height: 50dvh;
+
+    overflow-y: auto;
+
+    margin-top: 10px;
+}
+
+.word-item {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    min-height: 55px;
+
+    padding:
+        7px
+        5px;
+
+    margin-bottom: 7px;
+
+    background: #0c2235;
+
+    border:
+        1px solid #23485e;
+
+    border-radius: 9px;
+}
+
+.word-number {
+
+    min-width: 32px;
+
+    color: #54dcff;
+
+    font-weight: bold;
+
+    font-size: 13px;
+}
+
+.word-image-small {
+
+    width: 45px;
+
+    height: 40px;
+
+    object-fit: cover;
+
+    border-radius: 6px;
+}
+
+.word-name {
+
+    flex: 1;
+
+    font-size: 15px;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+.delete-word {
+
+    padding:
+        8px
+        9px;
+
+    border-radius: 7px;
+
+    background: #762b39;
+
+    color: white;
+
+    font-size: 11px;
+}
+
+
+/* =====================================================
+   FINISH
+===================================================== */
+
+.finish {
+
+    min-height:
+        calc(
+            100dvh
+            -
+            env(safe-area-inset-top)
+            -
+            env(safe-area-inset-bottom)
+        );
+
+    display: none;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+    padding:
+        25px
+        10px;
+}
+
+.finish h1 {
+
+    font-size: 34px;
+
+    color: #00dfff;
+}
+
+.final-score {
+
+    font-size: 55px;
+
+    color: #00ff91;
+
+    font-weight: bold;
+
+    margin: 20px;
+}
+
+.restart {
+
+    width: 100%;
+
+    min-height: 52px;
+
+    border-radius: 12px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #008cff,
+            #00bfff
+        );
+
+    color: white;
+
+    font-size: 17px;
+}
+
+
+/* =====================================================
+   EFFECT
+===================================================== */
+
+@keyframes correctEffect {
+
+    0% {
+        transform: scale(.5);
+        opacity: 0;
+    }
+
+    50% {
+
+        transform: scale(1.2);
+
+        text-shadow:
+            0 0 25px #00ff91;
+    }
+
+    100% {
+
+        transform: scale(1);
+
+        opacity: 1;
+    }
+}
+
+
+@keyframes wrongEffect {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-8px);
+    }
+
+    75% {
+        transform: translateX(8px);
+    }
+}
+
+
+/* =====================================================
+   IPHONE 13
+===================================================== */
+
+@media (
+    min-width: 376px
+) and (
+    max-width: 430px
+) {
+
+    .image-box {
+
+        height: 235px;
+    }
+
+}
+
+
+/* =====================================================
+   IPHONE NHỎ
+===================================================== */
+
+@media (
+    max-width: 375px
+) {
+
+    .game {
+
+        padding:
+            calc(
+                9px +
+                env(safe-area-inset-top)
+            )
+            10px
+            calc(
+                14px +
+                env(safe-area-inset-bottom)
+            );
+    }
+
+    .title {
+
+        font-size: 18px;
+    }
+
+    .header-btn {
+
+        font-size: 10px;
+
+        min-height: 40px;
+    }
+
+    .image-box {
+
+        height: 205px;
+    }
+
+    .question {
+
+        font-size: 18px;
+
+        margin: 10px 0;
+    }
+
+    .vietnamese-meaning {
+
+        font-size: 18px;
+
+    }
+
+    .answer {
+
+        min-height: 58px;
+
+        font-size: 15px;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<div class="game">
+
+
+<!-- =================================================
+     GAME SCREEN
+================================================= -->
+
+<div id="gameScreen">
+
+
+    <div class="header">
+
+
+        <div class="title">
+
+            🇬🇧 ENGLISH VOCABULARY
+
+        </div>
+
+
+        <div class="header-buttons">
+
+
+            <button
+                class="header-btn"
+                onclick="openAddWord()">
+
+                ＋ THÊM TỪ
+
+            </button>
+
+
+            <button
+                class="header-btn"
+                onclick="openWordList()">
+
+                📚 TỪ CỦA TÔI
+
+            </button>
+
+
+            <button
+                id="orderModeButton"
+                class="header-btn"
+                onclick="toggleOrderMode()">
+
+                🔀 THỨ TỰ: TẮT
+
+            </button>
+
+
+        </div>
+
+    </div>
+
+
+    <!-- STT -->
+
+    <div class="progress">
+
+        STT:
+
+        <b id="currentQuestion">
+            1
+        </b>
+
+        /
+
+        <b id="totalQuestion">
+            100
+        </b>
+
+    </div>
+
+
+    <!-- THANH TIẾN ĐỘ -->
+
+    <div class="progress-bar">
+
+        <div
+            id="progressFill"
+            class="progress-fill">
+        </div>
+
+    </div>
+
+
+    <!-- HÌNH -->
+
+    <div class="image-box">
+
+        <img
+            id="wordImage"
+            src=""
+            alt="Vocabulary">
+
+    </div>
+
+    <!-- NGHĨA TIẾNG VIỆT -->
+    <div id="vietnameseMeaning" class="vietnamese-meaning">
+    </div>
+
+
+    <!-- CÂU HỎI -->
+
+    <div class="question">
+
+        What is this?
+
+    </div>
+
+
+    <!-- ĐÁP ÁN -->
+
+    <div
+        id="answers"
+        class="answers">
+    </div>
+
+
+    <!-- KẾT QUẢ -->
+
+    <div
+        id="result"
+        class="result">
+    </div>
+
+
+    <!-- NÚT -->
+
+    <div class="buttons">
+
+
+        <button
+            id="checkButton"
+            class="check"
+            onclick="checkAnswer()">
+
+            ✓ XÁC NHẬN
+
+        </button>
+
+
+        <button
+            id="nextButton"
+            class="next"
+            onclick="nextQuestion()">
+
+            NEXT →
+
+        </button>
+
+
+    </div>
+
+
+    <!-- ĐIỂM -->
+
+    <div class="score-info">
+
+        Điểm:
+
+        <b id="score">
+            0
+        </b>
+
+        &nbsp; | &nbsp;
+
+        Đúng:
+
+        <b id="correctCount">
+            0
+        </b>
+
+    </div>
+
+
+</div>
+
+
+<!-- =================================================
+     FINISH
+================================================= -->
+
+<div
+    id="finishScreen"
+    class="finish">
+
+
+    <h1>
+
+        🎉 HOÀN THÀNH!
+
+    </h1>
+
+
+    <div>
+
+        Bạn đã hoàn thành bộ từ vựng.
+
+    </div>
+
+
+    <div
+        id="finalScore"
+        class="final-score">
+
+        0/100
+
+    </div>
+
+
+    <div id="finalMessage"></div>
+
+
+    <br>
+
+
+    <button
+        class="restart"
+        onclick="restartGame()">
+
+        🔄 HỌC LẠI
+
+    </button>
+
+
+</div>
+
+
+</div>
+
+
+
+<!-- =================================================
+     MODAL THÊM TỪ
+================================================= -->
+
+<div
+    id="addModal"
+    class="modal">
+
+
+    <div class="modal-box">
+
+
+        <h2>
+
+            ＋ THÊM TỪ VỰNG
+
+        </h2>
+
+
+        <div class="form-group">
+
+
+            <label>
+
+                Từ tiếng Anh
+
+            </label>
+
+
+            <input
+                type="text"
+                id="newWord"
+                placeholder="Ví dụ: Refrigerator">
+
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+
+                Nghĩa tiếng Việt
+
+            </label>
+
+            <input
+                type="text"
+                id="newMeaning"
+                placeholder="Ví dụ: Quả táo">
+
+
+        </div>
+
+
+        <div class="form-group">
+
+
+            <label>
+
+                Hình minh họa mới
+
+            </label>
+
+
+            <input
+                type="file"
+                id="newImage"
+                accept="image/*"
+                onchange="previewImage(event)">
+
+
+            <img
+                id="imagePreview"
+                class="preview">
+
+
+        </div>
+
+
+        <div class="modal-buttons">
+
+
+            <button
+                class="cancel"
+                onclick="closeAddWord()">
+
+                HỦY
+
+            </button>
+
+
+            <button
+                class="save"
+                onclick="saveNewWord()">
+
+                💾 LƯU TỪ
+
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+
+<!-- =================================================
+     MODAL DANH SÁCH
+================================================= -->
+
+<div
+    id="listModal"
+    class="modal">
+
+
+    <div class="modal-box">
+
+
+        <h2>
+
+            📚 TỪ VỰNG CỦA TÔI
+
+        </h2>
+
+
+        <p
+            id="wordCountText"
+            style="
+                text-align:center;
+                color:#8ba7b8;
+            ">
+        </p>
+
+
+        <div
+            id="wordList"
+            class="word-list">
+        </div>
+
+
+        <div class="modal-buttons">
+
+
+            <button
+                class="cancel"
+                onclick="closeWordList()">
+
+                ĐÓNG
+
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+
+<script>
+
+
+/* =====================================================
+   100 TỪ MẶC ĐỊNH
+===================================================== */
+
+const defaultWords = [
+
+"Apple",
+"Banana",
+"Orange",
+"Mango",
+"Watermelon",
+"Strawberry",
+"Grape",
+"Pineapple",
+"Lemon",
+"Coconut",
+
+"Cat",
+"Dog",
+"Horse",
+"Cow",
+"Pig",
+"Chicken",
+"Rabbit",
+"Lion",
+"Tiger",
+"Elephant",
+
+"Car",
+"Bus",
+"Bicycle",
+"Motorcycle",
+"Train",
+"Airplane",
+"Boat",
+"Truck",
+"Taxi",
+"Helicopter",
+
+"House",
+"School",
+"Hospital",
+"Office",
+"Factory",
+"Restaurant",
+"Hotel",
+"Airport",
+"Library",
+"Supermarket",
+
+"Book",
+"Pen",
+"Pencil",
+"Computer",
+"Laptop",
+"Phone",
+"Camera",
+"Television",
+"Clock",
+"Keyboard",
+
+"Coffee",
+"Tea",
+"Milk",
+"Water",
+"Juice",
+"Bread",
+"Rice",
+"Egg",
+"Meat",
+"Fish",
+
+"Table",
+"Chair",
+"Bed",
+"Door",
+"Window",
+"Lamp",
+"Sofa",
+"Mirror",
+"Cup",
+"Bottle",
+
+"Shirt",
+"T-shirt",
+"Pants",
+"Shoes",
+"Hat",
+"Jacket",
+"Dress",
+"Socks",
+"Glasses",
+"Bag",
+
+"Sun",
+"Moon",
+"Star",
+"Cloud",
+"Rain",
+"Snow",
+"Tree",
+"Flower",
+"Mountain",
+"River",
+
+"Doctor",
+"Teacher",
+"Engineer",
+"Driver",
+"Police",
+"Farmer",
+"Chef",
+"Worker",
+"Student",
+"Manager"
+
+];
+
+
+const vietnameseWords = {"Apple": "Quả táo", "Banana": "Quả chuối", "Orange": "Quả cam", "Mango": "Quả xoài", "Watermelon": "Dưa hấu", "Strawberry": "Dâu tây", "Grape": "Quả nho", "Pineapple": "Quả dứa / thơm", "Lemon": "Quả chanh", "Coconut": "Quả dừa", "Cat": "Con mèo", "Dog": "Con chó", "Horse": "Con ngựa", "Cow": "Con bò", "Pig": "Con heo / lợn", "Chicken": "Con gà", "Rabbit": "Con thỏ", "Lion": "Sư tử", "Tiger": "Con hổ", "Elephant": "Con voi", "Car": "Ô tô / xe hơi", "Bus": "Xe buýt", "Bicycle": "Xe đạp", "Motorcycle": "Xe máy", "Train": "Tàu hỏa", "Airplane": "Máy bay", "Boat": "Thuyền / tàu", "Truck": "Xe tải", "Taxi": "Taxi", "Helicopter": "Trực thăng", "House": "Ngôi nhà", "School": "Trường học", "Hospital": "Bệnh viện", "Office": "Văn phòng", "Factory": "Nhà máy", "Restaurant": "Nhà hàng", "Hotel": "Khách sạn", "Airport": "Sân bay", "Library": "Thư viện", "Supermarket": "Siêu thị", "Book": "Quyển sách", "Pen": "Bút mực", "Pencil": "Bút chì", "Computer": "Máy tính", "Laptop": "Máy tính xách tay", "Phone": "Điện thoại", "Camera": "Máy ảnh", "Television": "Tivi / TV", "Clock": "Đồng hồ", "Keyboard": "Bàn phím", "Coffee": "Cà phê", "Tea": "Trà", "Milk": "Sữa", "Water": "Nước", "Juice": "Nước ép", "Bread": "Bánh mì", "Rice": "Cơm / gạo", "Egg": "Trứng", "Meat": "Thịt", "Fish": "Cá", "Table": "Cái bàn", "Chair": "Cái ghế", "Bed": "Cái giường", "Door": "Cánh cửa", "Window": "Cửa sổ", "Lamp": "Đèn", "Sofa": "Ghế sofa", "Mirror": "Cái gương", "Cup": "Cái cốc", "Bottle": "Cái chai", "Shirt": "Áo sơ mi", "T-shirt": "Áo thun", "Pants": "Quần dài", "Shoes": "Giày", "Hat": "Mũ / nón", "Jacket": "Áo khoác", "Dress": "Váy / đầm", "Socks": "Vớ / tất", "Glasses": "Kính mắt", "Bag": "Cái túi", "Sun": "Mặt trời", "Moon": "Mặt trăng", "Star": "Ngôi sao", "Cloud": "Đám mây", "Rain": "Mưa", "Snow": "Tuyết", "Tree": "Cây", "Flower": "Hoa", "Mountain": "Núi", "River": "Sông", "Doctor": "Bác sĩ", "Teacher": "Giáo viên", "Engineer": "Kỹ sư", "Driver": "Tài xế / lái xe", "Police": "Cảnh sát", "Farmer": "Nông dân", "Chef": "Đầu bếp", "Worker": "Công nhân", "Student": "Học sinh / sinh viên", "Manager": "Quản lý"};
+
+/* =====================================================
+   USER WORDS
+===================================================== */
+
+/*
+   XÓA DỮ LIỆU ẢNH/TỪ TỰ THÊM CŨ.
+   Bản này bắt đầu sạch để không còn ảnh cũ.
+*/
+localStorage.removeItem("myVocabulary");
+
+let userWords = [];
+
+
+/* =====================================================
+   ORDER MODE
+===================================================== */
+
+let orderMode =
+    localStorage.getItem(
+        "orderMode"
+    ) === "true";
+
+
+/* =====================================================
+   GAME VARIABLES
+===================================================== */
+
+let questions = [];
+
+let currentIndex = 0;
+
+let score = 0;
+
+let correctCount = 0;
+
+let selectedAnswer = null;
+
+let answered = false;
+
+
+/* =====================================================
+   ALL WORDS
+===================================================== */
+
+function getAllWords() {
+
+    return [
+
+        ...defaultWords,
+
+        ...userWords.map(
+            item => item.word
+        )
+
+    ];
+
+}
+
+
+/* =====================================================
+   NGHĨA TIẾNG VIỆT
+===================================================== */
+
+function getVietnameseMeaning(word) {
+
+    const custom =
+        userWords.find(
+            item =>
+                item.word.toLowerCase()
+                ===
+                word.toLowerCase()
+        );
+
+    if (custom && custom.meaning) {
+
+        return custom.meaning;
+
+    }
+
+    return vietnameseWords[word] || "";
+
+}
+
+
+/* =====================================================
+   HÌNH MINH HỌA OFFLINE
+   Xóa toàn bộ ảnh cũ và dùng hình minh họa rõ ràng.
+===================================================== */
+
+const vocabularyIcons = {"Apple": "🍎", "Banana": "🍌", "Orange": "🍊", "Mango": "🥭", "Watermelon": "🍉", "Strawberry": "🍓", "Grape": "🍇", "Pineapple": "🍍", "Lemon": "🍋", "Coconut": "🥥", "Cat": "🐱", "Dog": "🐶", "Horse": "🐴", "Cow": "🐮", "Pig": "🐷", "Chicken": "🐔", "Rabbit": "🐰", "Lion": "🦁", "Tiger": "🐯", "Elephant": "🐘", "Car": "🚗", "Bus": "🚌", "Bicycle": "🚲", "Motorcycle": "🏍️", "Train": "🚆", "Airplane": "✈️", "Boat": "⛵", "Truck": "🚚", "Taxi": "🚕", "Helicopter": "🚁", "House": "🏠", "School": "🏫", "Hospital": "🏥", "Office": "🏢", "Factory": "🏭", "Restaurant": "🍽️", "Hotel": "🏨", "Airport": "🛫", "Library": "📚", "Supermarket": "🛒", "Book": "📖", "Pen": "🖊️", "Pencil": "✏️", "Computer": "🖥️", "Laptop": "💻", "Phone": "📱", "Camera": "📷", "Television": "📺", "Clock": "🕐", "Keyboard": "⌨️", "Coffee": "☕", "Tea": "🍵", "Milk": "🥛", "Water": "💧", "Juice": "🧃", "Bread": "🍞", "Rice": "🍚", "Egg": "🥚", "Meat": "🥩", "Fish": "🐟", "Table": "🪑", "Chair": "🪑", "Bed": "🛏️", "Door": "🚪", "Window": "🪟", "Lamp": "💡", "Sofa": "🛋️", "Mirror": "🪞", "Cup": "🥤", "Bottle": "🍼", "Shirt": "👕", "T-shirt": "👕", "Pants": "👖", "Shoes": "👟", "Hat": "🧢", "Jacket": "🧥", "Dress": "👗", "Socks": "🧦", "Glasses": "👓", "Bag": "👜", "Sun": "☀️", "Moon": "🌙", "Star": "⭐", "Cloud": "☁️", "Rain": "🌧️", "Snow": "❄️", "Tree": "🌳", "Flower": "🌸", "Mountain": "⛰️", "River": "🏞️", "Doctor": "👨‍⚕️", "Teacher": "👩‍🏫", "Engineer": "👷", "Driver": "🚗", "Police": "👮", "Farmer": "👨‍🌾", "Chef": "👨‍🍳", "Worker": "👷", "Student": "🎒", "Manager": "👔"};
+
+function getOfflineImage(word) {
+
+    const icon =
+        vocabularyIcons[word] || "❓";
+
+    const safeWord =
+        String(word)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;");
+
+    const safeIcon =
+        String(icon)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;");
+
+    const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg"
+             width="1000" height="600" viewBox="0 0 1000 600">
+            <rect width="1000" height="600" rx="28" fill="#eaf7ff"/>
+            <circle cx="500" cy="260" r="190" fill="#ffffff"/>
+            <text x="500" y="325"
+                  text-anchor="middle"
+                  font-size="190"
+                  font-family="Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif">
+                ${safeIcon}
+            </text>
+            <text x="500" y="515"
+                  text-anchor="middle"
+                  font-size="58"
+                  font-weight="800"
+                  font-family="Arial, sans-serif"
+                  fill="#12344d">
+                ${safeWord}
+            </text>
+        </svg>
+    `;
+
+    return "data:image/svg+xml;charset=UTF-8," +
+        encodeURIComponent(svg);
+}
+
+
+/* =====================================================
+   IMAGE
+===================================================== */
+
+function getWordImage(word) {
+
+    const custom =
+        userWords.find(
+            item =>
+                item.word.toLowerCase()
+                ===
+                word.toLowerCase()
+        );
+
+    /*
+       Từ do người dùng thêm vẫn dùng ảnh người dùng chọn.
+       100 từ mặc định dùng hình minh họa offline mới.
+    */
+    if (custom && custom.image) {
+
+        return custom.image;
+
+    }
+
+    return getOfflineImage(word);
+
+}
+
+
+/* =====================================================
+   SHUFFLE
+===================================================== */
+
+function shuffle(array) {
+
+    return [...array]
+        .sort(
+            () =>
+                Math.random() - .5
+        );
+
+}
+
+
+/* =====================================================
+   CREATE QUESTIONS
+===================================================== */
+
+function createQuestions() {
+
+
+    const allWords =
+        getAllWords();
+
+
+    if (orderMode) {
+
+        questions =
+            [...allWords];
+
+    }
+
+    else {
+
+        questions =
+            shuffle(allWords);
+
+    }
+
+
+    /*
+       Hiện tại 1 lượt tối đa 100 câu.
+    */
+
+    questions =
+        questions.slice(
+            0,
+            Math.min(
+                100,
+                questions.length
+            )
+        );
+
+
+    document.getElementById(
+        "totalQuestion"
+    ).textContent =
+        questions.length;
+
+}
+
+
+/* =====================================================
+   WRONG ANSWERS
+===================================================== */
+
+function getWrongAnswers(
+    correctWord
+) {
+
+
+    let possible =
+        getAllWords()
+            .filter(
+                word =>
+                    word !== correctWord
+            );
+
+
+    possible =
+        shuffle(possible);
+
+
+    return possible.slice(
+        0,
+        3
+    );
+
+}
+
+
+/* =====================================================
+   LOAD QUESTION
+===================================================== */
+
+function loadQuestion() {
+
+
+    if (
+        questions.length === 0
+    ) {
+
+        return;
+
+    }
+
+
+    const correctWord =
+        questions[currentIndex];
+
+
+    document.getElementById(
+        "wordImage"
+    ).src =
+        getWordImage(
+            correctWord
+        );
+
+
+    document.getElementById(
+        "vietnameseMeaning"
+    ).textContent =
+        getVietnameseMeaning(correctWord);
+
+    document.getElementById(
+        "currentQuestion"
+    ).textContent =
+        currentIndex + 1;
+
+
+    document.getElementById(
+        "progressFill"
+    ).style.width =
+
+        (
+            (currentIndex + 1)
+            /
+            questions.length
+            *
+            100
+        )
+        +
+        "%";
+
+
+    selectedAnswer = null;
+
+    answered = false;
+
+
+    document.getElementById(
+        "result"
+    ).innerHTML =
+        "";
+
+    document.getElementById(
+        "result"
+    ).className =
+        "result";
+
+
+    document.getElementById(
+        "checkButton"
+    ).style.display =
+        "block";
+
+
+    document.getElementById(
+        "nextButton"
+    ).style.display =
+        "none";
+
+
+    let answers = [
+
+        correctWord,
+
+        ...getWrongAnswers(
+            correctWord
+        )
+
+    ];
+
+
+    answers =
+        shuffle(
+            answers
+        );
+
+
+    const container =
+        document.getElementById(
+            "answers"
+        );
+
+
+    container.innerHTML =
+        "";
+
+
+    answers.forEach(
+        answer => {
+
+
+            const button =
+                document.createElement(
+                    "div"
+                );
+
+
+            button.className =
+                "answer";
+
+
+            button.textContent =
+                answer;
+
+
+            button.onclick =
+                function() {
+
+
+                    if (answered)
+                        return;
+
+
+                    document
+                        .querySelectorAll(
+                            ".answer"
+                        )
+                        .forEach(
+                            btn =>
+                                btn.classList
+                                    .remove(
+                                        "selected"
+                                    )
+                        );
+
+
+                    button.classList.add(
+                        "selected"
+                    );
+
+
+                    selectedAnswer =
+                        answer;
+
+                };
+
+
+            container.appendChild(
+                button
+            );
+
+        }
+    );
+
+}
+
+
+/* =====================================================
+   CHECK
+===================================================== */
+
+function checkAnswer() {
+
+
+    if (!selectedAnswer) {
+
+
+        const result =
+            document.getElementById(
+                "result"
+            );
+
+
+        result.innerHTML =
+            "⚠️ Hãy chọn một đáp án!";
+
+
+        result.className =
+            "result wrong";
+
+
+        return;
+
+    }
+
+
+    answered = true;
+
+
+    const correctWord =
+        questions[currentIndex];
+
+
+    const result =
+        document.getElementById(
+            "result"
+        );
+
+
+    const buttons =
+        document.querySelectorAll(
+            ".answer"
+        );
+
+
+    buttons.forEach(
+        button => {
+
+
+            if (
+                button.textContent
+                ===
+                correctWord
+            ) {
+
+                button.classList.add(
+                    "correct-answer"
+                );
+
+            }
+
+
+            if (
+                button.textContent
+                ===
+                selectedAnswer
+                &&
+                selectedAnswer
+                !==
+                correctWord
+            ) {
+
+                button.classList.add(
+                    "wrong-answer"
+                );
+
+            }
+
+        }
+    );
+
+
+    if (
+        selectedAnswer
+        ===
+        correctWord
+    ) {
+
+
+        score++;
+
+        correctCount++;
+
+
+        result.innerHTML =
+            "✓ CHÍNH XÁC! 🎉";
+
+
+        result.className =
+            "result correct";
+
+    }
+
+    else {
+
+
+        result.innerHTML =
+            "✕ SAI! Đáp án đúng là: "
+            +
+            correctWord;
+
+
+        result.className =
+            "result wrong";
+
+    }
+
+
+    document.getElementById(
+        "score"
+    ).textContent =
+        score;
+
+
+    document.getElementById(
+        "correctCount"
+    ).textContent =
+        correctCount;
+
+
+    document.getElementById(
+        "checkButton"
+    ).style.display =
+        "none";
+
+
+    document.getElementById(
+        "nextButton"
+    ).style.display =
+        "block";
+
+}
+
+
+/* =====================================================
+   NEXT
+===================================================== */
+
+function nextQuestion() {
+
+
+    currentIndex++;
+
+
+    if (
+        currentIndex
+        >=
+        questions.length
+    ) {
+
+        showFinish();
+
+        return;
+
+    }
+
+
+    loadQuestion();
+
+}
+
+
+/* =====================================================
+   FINISH
+===================================================== */
+
+function showFinish() {
+
+
+    document.getElementById(
+        "gameScreen"
+    ).style.display =
+        "none";
+
+
+    document.getElementById(
+        "finishScreen"
+    ).style.display =
+        "flex";
+
+
+    document.getElementById(
+        "finalScore"
+    ).textContent =
+        score
+        +
+        "/"
+        +
+        questions.length;
+
+
+    const percentage =
+        Math.round(
+            score
+            /
+            questions.length
+            *
+            100
+        );
+
+
+    let message;
+
+
+    if (
+        percentage >= 90
+    ) {
+
+        message =
+            "🔥 Xuất sắc! Bạn nhớ từ vựng rất tốt!";
+
+    }
+
+    else if (
+        percentage >= 70
+    ) {
+
+        message =
+            "👏 Rất tốt! Tiếp tục luyện tập nhé!";
+
+    }
+
+    else if (
+        percentage >= 50
+    ) {
+
+        message =
+            "👍 Khá tốt! Hãy ôn lại các từ sai.";
+
+    }
+
+    else {
+
+        message =
+            "💪 Hãy luyện tập thêm nhé!";
+
+    }
+
+
+    document.getElementById(
+        "finalMessage"
+    ).textContent =
+        message;
+
+}
+
+
+/* =====================================================
+   RESTART
+===================================================== */
+
+function restartGame() {
+
+
+    currentIndex = 0;
+
+    score = 0;
+
+    correctCount = 0;
+
+
+    document.getElementById(
+        "score"
+    ).textContent =
+        "0";
+
+
+    document.getElementById(
+        "correctCount"
+    ).textContent =
+        "0";
+
+
+    document.getElementById(
+        "gameScreen"
+    ).style.display =
+        "block";
+
+
+    document.getElementById(
+        "finishScreen"
+    ).style.display =
+        "none";
+
+
+    createQuestions();
+
+    loadQuestion();
+
+}
+
+
+/* =====================================================
+   ORDER MODE
+===================================================== */
+
+function toggleOrderMode() {
+
+
+    orderMode =
+        !orderMode;
+
+
+    localStorage.setItem(
+        "orderMode",
+        orderMode
+    );
+
+
+    updateOrderButton();
+
+
+    currentIndex = 0;
+
+    score = 0;
+
+    correctCount = 0;
+
+
+    document.getElementById(
+        "score"
+    ).textContent =
+        "0";
+
+
+    document.getElementById(
+        "correctCount"
+    ).textContent =
+        "0";
+
+
+    createQuestions();
+
+    loadQuestion();
+
+}
+
+
+/* =====================================================
+   ORDER BUTTON
+===================================================== */
+
+function updateOrderButton() {
+
+
+    const button =
+        document.getElementById(
+            "orderModeButton"
+        );
+
+
+    if (orderMode) {
+
+
+        button.textContent =
+            "🔢 THỨ TỰ: BẬT";
+
+
+        button.style.background =
+            "#075d79";
+
+
+        button.style.borderColor =
+            "#00dfff";
+
+
+    }
+
+    else {
+
+
+        button.textContent =
+            "🔀 THỨ TỰ: TẮT";
+
+
+        button.style.background =
+            "#0c2538";
+
+
+        button.style.borderColor =
+            "#1685a8";
+
+    }
+
+}
+
+
+/* =====================================================
+   OPEN ADD WORD
+===================================================== */
+
+function openAddWord() {
+
+
+    document.getElementById(
+        "addModal"
+    ).style.display =
+        "flex";
+
+}
+
+
+/* =====================================================
+   CLOSE ADD WORD
+===================================================== */
+
+function closeAddWord() {
+
+
+    document.getElementById(
+        "addModal"
+    ).style.display =
+        "none";
+
+
+    document.getElementById(
+        "newWord"
+    ).value =
+        "";
+
+    document.getElementById(
+        "newMeaning"
+    ).value =
+        "";
+
+
+    document.getElementById(
+        "newImage"
+    ).value =
+        "";
+
+
+    document.getElementById(
+        "imagePreview"
+    ).style.display =
+        "none";
+
+}
+
+
+/* =====================================================
+   IMAGE PREVIEW
+===================================================== */
+
+function previewImage(event) {
+
+
+    const file =
+        event.target.files[0];
+
+
+    if (!file)
+        return;
+
+
+    const preview =
+        document.getElementById(
+            "imagePreview"
+        );
+
+
+    preview.src =
+        URL.createObjectURL(
+            file
+        );
+
+
+    preview.style.display =
+        "block";
+
+}
+
+
+/* =====================================================
+   SAVE WORD
+===================================================== */
+
+function saveNewWord() {
+
+
+    const word =
+        document.getElementById(
+            "newWord"
+        ).value.trim();
+
+
+    const meaning =
+        document.getElementById(
+            "newMeaning"
+        ).value.trim();
+
+    const file =
+        document.getElementById(
+            "newImage"
+        ).files[0];
+
+
+    if (!word) {
+
+
+        alert(
+            "Vui lòng nhập từ tiếng Anh!"
+        );
+
+
+        return;
+
+    }
+
+
+    if (!meaning) {
+
+        alert(
+            "Vui lòng nhập nghĩa tiếng Việt!"
+        );
+
+        return;
+
+    }
+
+
+    if (!file) {
+
+
+        alert(
+            "Vui lòng chọn hình ảnh!"
+        );
+
+
+        return;
+
+    }
+
+
+    /*
+       Giới hạn ảnh 2MB
+    */
+
+    if (
+        file.size >
+        2 * 1024 * 1024
+    ) {
+
+
+        alert(
+            "Ảnh quá lớn! Hãy chọn ảnh dưới 2MB."
+        );
+
+
+        return;
+
+    }
+
+
+    /*
+       KIỂM TRA TRÙNG
+    */
+
+    const exists =
+        getAllWords()
+            .some(
+                item =>
+                    item.toLowerCase()
+                    ===
+                    word.toLowerCase()
+            );
+
+
+    if (exists) {
+
+
+        alert(
+            "Từ này đã tồn tại!"
+        );
+
+
+        return;
+
+    }
+
+
+    const reader =
+        new FileReader();
+
+
+    reader.onload =
+        function(event) {
+
+
+            const image =
+                event.target.result;
+
+
+            userWords.push({
+
+                word:
+                    word,
+
+                meaning:
+                    meaning,
+
+                image:
+                    image
+
+            });
+
+
+            localStorage.setItem(
+
+                "myVocabulary",
+
+                JSON.stringify(
+                    userWords
+                )
+
+            );
+
+
+            alert(
+                "✓ Đã thêm từ: "
+                +
+                word
+            );
+
+
+            closeAddWord();
+
+
+            /*
+               Reset game
+            */
+
+            currentIndex = 0;
+
+            score = 0;
+
+            correctCount = 0;
+
+
+            document.getElementById(
+                "score"
+            ).textContent =
+                "0";
+
+
+            document.getElementById(
+                "correctCount"
+            ).textContent =
+                "0";
+
+
+            createQuestions();
+
+            loadQuestion();
+
+        };
+
+
+    reader.readAsDataURL(
+        file
+    );
+
+}
+
+
+/* =====================================================
+   WORD LIST
+===================================================== */
+
+function openWordList() {
+
+
+    const list =
+        document.getElementById(
+            "wordList"
+        );
+
+
+    list.innerHTML =
+        "";
+
+
+    document.getElementById(
+        "wordCountText"
+    ).textContent =
+
+        "Bạn đã thêm "
+        +
+        userWords.length
+        +
+        " từ";
+
+
+    if (
+        userWords.length === 0
+    ) {
+
+
+        list.innerHTML =
+
+            `
+            <p
+                style="
+                    text-align:center;
+                    color:#8ba7b8;
+                ">
+
+                Chưa có từ nào.
+
+            </p>
+            `;
+
+
+    }
+
+
+    userWords.forEach(
+        (item,index) => {
+
+
+            const row =
+                document.createElement(
+                    "div"
+                );
+
+
+            row.className =
+                "word-item";
+
+
+            row.innerHTML = `
+
+                <span class="word-number">
+
+                    ${index + 101}
+
+                </span>
+
+
+                <img
+                    class="word-image-small"
+                    src="${item.image}">
+
+
+                <span class="word-name">
+
+                    <b>${escapeHtml(
+                        item.word
+                    )}</b><br>
+
+                    <small style="color:#ffd95a;">
+                        ${escapeHtml(
+                            item.meaning || ""
+                        )}
+                    </small>
+
+                </span>
+
+
+                <button
+                    class="delete-word"
+                    onclick="deleteWord(${index})">
+
+                    XÓA
+
+                </button>
+
+            `;
+
+
+            list.appendChild(
+                row
+            );
+
+        }
+    );
+
+
+    document.getElementById(
+        "listModal"
+    ).style.display =
+        "flex";
+
+}
+
+
+/* =====================================================
+   ESCAPE HTML
+===================================================== */
+
+function escapeHtml(text) {
+
+
+    const div =
+        document.createElement(
+            "div"
+        );
+
+
+    div.textContent =
+        text;
+
+
+    return div.innerHTML;
+
+}
+
+
+/* =====================================================
+   DELETE WORD
+===================================================== */
+
+function deleteWord(index) {
+
+
+    if (
+        !confirm(
+            "Bạn có chắc muốn xóa từ này?"
+        )
+    ) {
+
+        return;
+
+    }
+
+
+    userWords.splice(
+        index,
+        1
+    );
+
+
+    localStorage.setItem(
+
+        "myVocabulary",
+
+        JSON.stringify(
+            userWords
+        )
+
+    );
+
+
+    openWordList();
+
+
+    currentIndex = 0;
+
+    score = 0;
+
+    correctCount = 0;
+
+
+    document.getElementById(
+        "score"
+    ).textContent =
+        "0";
+
+
+    document.getElementById(
+        "correctCount"
+    ).textContent =
+        "0";
+
+
+    createQuestions();
+
+    loadQuestion();
+
+}
+
+
+/* =====================================================
+   CLOSE WORD LIST
+===================================================== */
+
+function closeWordList() {
+
+
+    document.getElementById(
+        "listModal"
+    ).style.display =
+        "none";
+
+}
+
+
+/* =====================================================
+   CLICK OUTSIDE MODAL
+===================================================== */
+
+window.onclick =
+    function(event) {
+
+
+        const addModal =
+            document.getElementById(
+                "addModal"
+            );
+
+
+        const listModal =
+            document.getElementById(
+                "listModal"
+            );
+
+
+        if (
+            event.target ===
+            addModal
+        ) {
+
+            closeAddWord();
+
+        }
+
+
+        if (
+            event.target ===
+            listModal
+        ) {
+
+            closeWordList();
+
+        }
+
+    };
+
+
+/* =====================================================
+   START
+===================================================== */
+
+updateOrderButton();
+
+createQuestions();
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
