@@ -121,7 +121,7 @@ body {
     display: grid;
 
     grid-template-columns:
-        1fr 1fr 1fr;
+        repeat(4, 1fr);
 
     gap: 7px;
 
@@ -256,10 +256,10 @@ function getVietnameseMeaning(word) {
 
 /* =====================================================
    HÌNH MINH HỌA OFFLINE
-   Xóa toàn bộ ảnh cũ và dùng hình minh họa rõ ràng.
+   Bộ hình minh họa mới tương ứng với 100 từ mới.
 ===================================================== */
 
-const vocabularyIcons = {"Apple": "🍎", "Banana": "🍌", "Orange": "🍊", "Mango": "🥭", "Watermelon": "🍉", "Strawberry": "🍓", "Grape": "🍇", "Pineapple": "🍍", "Lemon": "🍋", "Coconut": "🥥", "Cat": "🐱", "Dog": "🐶", "Horse": "🐴", "Cow": "🐮", "Pig": "🐷", "Chicken": "🐔", "Rabbit": "🐰", "Lion": "🦁", "Tiger": "🐯", "Elephant": "🐘", "Car": "🚗", "Bus": "🚌", "Bicycle": "🚲", "Motorcycle": "🏍️", "Train": "🚆", "Airplane": "✈️", "Boat": "⛵", "Truck": "🚚", "Taxi": "🚕", "Helicopter": "🚁", "House": "🏠", "School": "🏫", "Hospital": "🏥", "Office": "🏢", "Factory": "🏭", "Restaurant": "🍽️", "Hotel": "🏨", "Airport": "🛫", "Library": "📚", "Supermarket": "🛒", "Book": "📖", "Pen": "🖊️", "Pencil": "✏️", "Computer": "🖥️", "Laptop": "💻", "Phone": "📱", "Camera": "📷", "Television": "📺", "Clock": "🕐", "Keyboard": "⌨️", "Coffee": "☕", "Tea": "🍵", "Milk": "🥛", "Water": "💧", "Juice": "🧃", "Bread": "🍞", "Rice": "🍚", "Egg": "🥚", "Meat": "🥩", "Fish": "🐟", "Table": "🪑", "Chair": "🪑", "Bed": "🛏️", "Door": "🚪", "Window": "🪟", "Lamp": "💡", "Sofa": "🛋️", "Mirror": "🪞", "Cup": "🥤", "Bottle": "🍼", "Shirt": "👕", "T-shirt": "👕", "Pants": "👖", "Shoes": "👟", "Hat": "🧢", "Jacket": "🧥", "Dress": "👗", "Socks": "🧦", "Glasses": "👓", "Bag": "👜", "Sun": "☀️", "Moon": "🌙", "Star": "⭐", "Cloud": "☁️", "Rain": "🌧️", "Snow": "❄️", "Tree": "🌳", "Flower": "🌸", "Mountain": "⛰️", "River": "🏞️", "Doctor": "👨‍⚕️", "Teacher": "👩‍🏫", "Engineer": "👷", "Driver": "🚗", "Police": "👮", "Farmer": "👨‍🌾", "Chef": "👨‍🍳", "Worker": "👷", "Student": "🎒", "Manager": "👔"};
+const vocabularyIcons = {"Father": "👨", "Mother": "👩", "Brother": "👦", "Sister": "👧", "Grandfather": "👴", "Grandmother": "👵", "Uncle": "🧔", "Aunt": "👩", "Cousin": "🧑", "Baby": "👶", "Head": "🙂", "Eye": "👁️", "Ear": "👂", "Nose": "👃", "Mouth": "👄", "Hand": "✋", "Finger": "☝️", "Arm": "💪", "Leg": "🦵", "Foot": "🦶", "Kitchen": "🍳", "Bathroom": "🛁", "Bedroom": "🛌", "Garden": "🌷", "Garage": "🚗", "Balcony": "🏢", "Floor": "🟫", "Wall": "🧱", "Roof": "🏠", "Stairs": "🪜", "Plate": "🍽️", "Bowl": "🥣", "Spoon": "🥄", "Fork": "🍴", "Knife": "🔪", "Pan": "🍳", "Pot": "🍲", "Fridge": "🧊", "Oven": "♨️", "Stove": "🔥", "Toothbrush": "🪥", "Toothpaste": "🦷", "Soap": "🧼", "Towel": "🧖", "Shampoo": "🧴", "Comb": "💇", "Toilet": "🚽", "Shower": "🚿", "Sink": "🚰", "Bucket": "🪣", "Backpack": "🎒", "Notebook": "📓", "Ruler": "📏", "Eraser": "🩷", "Marker": "🖍️", "Scissors": "✂️", "Desk": "🗃️", "Board": "📋", "Lesson": "📖", "Homework": "📝", "Market": "🛍️", "Bank": "🏦", "Park": "🌳", "Beach": "🏖️", "Cinema": "🎬", "Museum": "🏛️", "Station": "🚉", "Bridge": "🌉", "Street": "🛣️", "Building": "🏢", "Bus stop": "🚏", "Ticket": "🎟️", "Passport": "🛂", "Suitcase": "🧳", "Map": "🗺️", "Key": "🔑", "Wallet": "👛", "Umbrella": "☂️", "Helmet": "⛑️", "Belt": "🧷", "Morning": "🌅", "Afternoon": "🌤️", "Evening": "🌇", "Night": "🌃", "Today": "📅", "Tomorrow": "➡️", "Yesterday": "⬅️", "Week": "📆", "Month": "🗓️", "Year": "📅", "Run": "🏃", "Walk": "🚶", "Jump": "🤾", "Swim": "🏊", "Read": "📚", "Write": "✍️", "Listen": "👂", "Speak": "🗣️", "Eat": "🍴", "Drink": "🥤"};
 
 function getOfflineImage(word) {
 
@@ -1144,6 +1144,15 @@ const safeIcon =
 
             </button>
 
+            <button
+                id="myWordsModeButton"
+                class="header-btn"
+                onclick="toggleMyWordsMode()">
+
+                📚 HỌC TỪ CỦA TÔI: TẮT
+
+            </button>
+
 
         </div>
 
@@ -1497,125 +1506,116 @@ const safeIcon =
 
 
 /* =====================================================
-   100 TỪ MẶC ĐỊNH
+   100 TỪ MỚI MẶC ĐỊNH
 ===================================================== */
 
 const defaultWords = [
 
-"Apple",
-"Banana",
-"Orange",
-"Mango",
-"Watermelon",
-"Strawberry",
-"Grape",
-"Pineapple",
-"Lemon",
-"Coconut",
-
-"Cat",
-"Dog",
-"Horse",
-"Cow",
-"Pig",
-"Chicken",
-"Rabbit",
-"Lion",
-"Tiger",
-"Elephant",
-
-"Car",
-"Bus",
-"Bicycle",
-"Motorcycle",
-"Train",
-"Airplane",
-"Boat",
-"Truck",
-"Taxi",
-"Helicopter",
-
-"House",
-"School",
-"Hospital",
-"Office",
-"Factory",
-"Restaurant",
-"Hotel",
-"Airport",
-"Library",
-"Supermarket",
-
-"Book",
-"Pen",
-"Pencil",
-"Computer",
-"Laptop",
-"Phone",
-"Camera",
-"Television",
-"Clock",
-"Keyboard",
-
-"Coffee",
-"Tea",
-"Milk",
-"Water",
-"Juice",
-"Bread",
-"Rice",
-"Egg",
-"Meat",
-"Fish",
-
-"Table",
-"Chair",
-"Bed",
-"Door",
-"Window",
-"Lamp",
-"Sofa",
-"Mirror",
-"Cup",
-"Bottle",
-
-"Shirt",
-"T-shirt",
-"Pants",
-"Shoes",
-"Hat",
-"Jacket",
-"Dress",
-"Socks",
-"Glasses",
-"Bag",
-
-"Sun",
-"Moon",
-"Star",
-"Cloud",
-"Rain",
-"Snow",
-"Tree",
-"Flower",
-"Mountain",
-"River",
-
-"Doctor",
-"Teacher",
-"Engineer",
-"Driver",
-"Police",
-"Farmer",
-"Chef",
-"Worker",
-"Student",
-"Manager"
+"Father",
+"Mother",
+"Brother",
+"Sister",
+"Grandfather",
+"Grandmother",
+"Uncle",
+"Aunt",
+"Cousin",
+"Baby",
+"Head",
+"Eye",
+"Ear",
+"Nose",
+"Mouth",
+"Hand",
+"Finger",
+"Arm",
+"Leg",
+"Foot",
+"Kitchen",
+"Bathroom",
+"Bedroom",
+"Garden",
+"Garage",
+"Balcony",
+"Floor",
+"Wall",
+"Roof",
+"Stairs",
+"Plate",
+"Bowl",
+"Spoon",
+"Fork",
+"Knife",
+"Pan",
+"Pot",
+"Fridge",
+"Oven",
+"Stove",
+"Toothbrush",
+"Toothpaste",
+"Soap",
+"Towel",
+"Shampoo",
+"Comb",
+"Toilet",
+"Shower",
+"Sink",
+"Bucket",
+"Backpack",
+"Notebook",
+"Ruler",
+"Eraser",
+"Marker",
+"Scissors",
+"Desk",
+"Board",
+"Lesson",
+"Homework",
+"Market",
+"Bank",
+"Park",
+"Beach",
+"Cinema",
+"Museum",
+"Station",
+"Bridge",
+"Street",
+"Building",
+"Bus stop",
+"Ticket",
+"Passport",
+"Suitcase",
+"Map",
+"Key",
+"Wallet",
+"Umbrella",
+"Helmet",
+"Belt",
+"Morning",
+"Afternoon",
+"Evening",
+"Night",
+"Today",
+"Tomorrow",
+"Yesterday",
+"Week",
+"Month",
+"Year",
+"Run",
+"Walk",
+"Jump",
+"Swim",
+"Read",
+"Write",
+"Listen",
+"Speak",
+"Eat",
+"Drink",
 
 ];
 
 
-const vietnameseWords = {"Apple": "Quả táo", "Banana": "Quả chuối", "Orange": "Quả cam", "Mango": "Quả xoài", "Watermelon": "Dưa hấu", "Strawberry": "Dâu tây", "Grape": "Quả nho", "Pineapple": "Quả dứa / thơm", "Lemon": "Quả chanh", "Coconut": "Quả dừa", "Cat": "Con mèo", "Dog": "Con chó", "Horse": "Con ngựa", "Cow": "Con bò", "Pig": "Con heo / lợn", "Chicken": "Con gà", "Rabbit": "Con thỏ", "Lion": "Sư tử", "Tiger": "Con hổ", "Elephant": "Con voi", "Car": "Ô tô / xe hơi", "Bus": "Xe buýt", "Bicycle": "Xe đạp", "Motorcycle": "Xe máy", "Train": "Tàu hỏa", "Airplane": "Máy bay", "Boat": "Thuyền / tàu", "Truck": "Xe tải", "Taxi": "Taxi", "Helicopter": "Trực thăng", "House": "Ngôi nhà", "School": "Trường học", "Hospital": "Bệnh viện", "Office": "Văn phòng", "Factory": "Nhà máy", "Restaurant": "Nhà hàng", "Hotel": "Khách sạn", "Airport": "Sân bay", "Library": "Thư viện", "Supermarket": "Siêu thị", "Book": "Quyển sách", "Pen": "Bút mực", "Pencil": "Bút chì", "Computer": "Máy tính", "Laptop": "Máy tính xách tay", "Phone": "Điện thoại", "Camera": "Máy ảnh", "Television": "Tivi / TV", "Clock": "Đồng hồ", "Keyboard": "Bàn phím", "Coffee": "Cà phê", "Tea": "Trà", "Milk": "Sữa", "Water": "Nước", "Juice": "Nước ép", "Bread": "Bánh mì", "Rice": "Cơm / gạo", "Egg": "Trứng", "Meat": "Thịt", "Fish": "Cá", "Table": "Cái bàn", "Chair": "Cái ghế", "Bed": "Cái giường", "Door": "Cánh cửa", "Window": "Cửa sổ", "Lamp": "Đèn", "Sofa": "Ghế sofa", "Mirror": "Cái gương", "Cup": "Cái cốc", "Bottle": "Cái chai", "Shirt": "Áo sơ mi", "T-shirt": "Áo thun", "Pants": "Quần dài", "Shoes": "Giày", "Hat": "Mũ / nón", "Jacket": "Áo khoác", "Dress": "Váy / đầm", "Socks": "Vớ / tất", "Glasses": "Kính mắt", "Bag": "Cái túi", "Sun": "Mặt trời", "Moon": "Mặt trăng", "Star": "Ngôi sao", "Cloud": "Đám mây", "Rain": "Mưa", "Snow": "Tuyết", "Tree": "Cây", "Flower": "Hoa", "Mountain": "Núi", "River": "Sông", "Doctor": "Bác sĩ", "Teacher": "Giáo viên", "Engineer": "Kỹ sư", "Driver": "Tài xế / lái xe", "Police": "Cảnh sát", "Farmer": "Nông dân", "Chef": "Đầu bếp", "Worker": "Công nhân", "Student": "Học sinh / sinh viên", "Manager": "Quản lý"};
+const vietnameseWords = {"Father": "Bố / cha", "Mother": "Mẹ", "Brother": "Anh / em trai", "Sister": "Chị / em gái", "Grandfather": "Ông", "Grandmother": "Bà", "Uncle": "Chú / bác / cậu", "Aunt": "Cô / dì / bác gái", "Cousin": "Anh / chị / em họ", "Baby": "Em bé", "Head": "Đầu", "Eye": "Mắt", "Ear": "Tai", "Nose": "Mũi", "Mouth": "Miệng", "Hand": "Bàn tay", "Finger": "Ngón tay", "Arm": "Cánh tay", "Leg": "Chân", "Foot": "Bàn chân", "Kitchen": "Nhà bếp", "Bathroom": "Phòng tắm", "Bedroom": "Phòng ngủ", "Garden": "Khu vườn", "Garage": "Nhà để xe", "Balcony": "Ban công", "Floor": "Sàn nhà", "Wall": "Bức tường", "Roof": "Mái nhà", "Stairs": "Cầu thang", "Plate": "Cái đĩa", "Bowl": "Cái bát / tô", "Spoon": "Cái thìa / muỗng", "Fork": "Cái nĩa", "Knife": "Con dao", "Pan": "Chảo", "Pot": "Nồi", "Fridge": "Tủ lạnh", "Oven": "Lò nướng", "Stove": "Bếp", "Toothbrush": "Bàn chải đánh răng", "Toothpaste": "Kem đánh răng", "Soap": "Xà phòng", "Towel": "Khăn tắm", "Shampoo": "Dầu gội", "Comb": "Cái lược", "Toilet": "Bồn cầu", "Shower": "Vòi sen", "Sink": "Bồn rửa", "Bucket": "Cái xô", "Backpack": "Ba lô", "Notebook": "Vở / sổ tay", "Ruler": "Thước kẻ", "Eraser": "Cục tẩy", "Marker": "Bút dạ", "Scissors": "Cái kéo", "Desk": "Bàn học / bàn làm việc", "Board": "Bảng", "Lesson": "Bài học", "Homework": "Bài tập về nhà", "Market": "Chợ", "Bank": "Ngân hàng", "Park": "Công viên", "Beach": "Bãi biển", "Cinema": "Rạp chiếu phim", "Museum": "Bảo tàng", "Station": "Nhà ga / trạm", "Bridge": "Cây cầu", "Street": "Đường phố", "Building": "Tòa nhà", "Bus stop": "Trạm xe buýt", "Ticket": "Vé", "Passport": "Hộ chiếu", "Suitcase": "Va li", "Map": "Bản đồ", "Key": "Chìa khóa", "Wallet": "Ví", "Umbrella": "Ô / dù", "Helmet": "Mũ bảo hiểm", "Belt": "Thắt lưng", "Morning": "Buổi sáng", "Afternoon": "Buổi chiều", "Evening": "Buổi tối", "Night": "Ban đêm", "Today": "Hôm nay", "Tomorrow": "Ngày mai", "Yesterday": "Hôm qua", "Week": "Tuần", "Month": "Tháng", "Year": "Năm", "Run": "Chạy", "Walk": "Đi bộ", "Jump": "Nhảy", "Swim": "Bơi", "Read": "Đọc", "Write": "Viết", "Listen": "Nghe", "Speak": "Nói", "Eat": "Ăn", "Drink": "Uống"};
 
 /* =====================================================
    USER WORDS
@@ -1652,6 +1652,15 @@ let orderMode =
         "orderMode"
     ) === "true";
 
+/* =====================================================
+   MY WORDS MODE
+===================================================== */
+
+let myWordsMode =
+    localStorage.getItem(
+        "myWordsMode"
+    ) === "true";
+
 
 /* =====================================================
    GAME VARIABLES
@@ -1675,6 +1684,14 @@ let answered = false;
 ===================================================== */
 
 function getAllWords() {
+
+    if (myWordsMode) {
+
+        return userWords.map(
+            item => item.word
+        );
+
+    }
 
     return [
 
@@ -1716,10 +1733,10 @@ function getVietnameseMeaning(word) {
 
 /* =====================================================
    HÌNH MINH HỌA OFFLINE
-   Xóa toàn bộ ảnh cũ và dùng hình minh họa rõ ràng.
+   Bộ hình minh họa mới tương ứng với 100 từ mới.
 ===================================================== */
 
-const vocabularyIcons = {"Apple": "🍎", "Banana": "🍌", "Orange": "🍊", "Mango": "🥭", "Watermelon": "🍉", "Strawberry": "🍓", "Grape": "🍇", "Pineapple": "🍍", "Lemon": "🍋", "Coconut": "🥥", "Cat": "🐱", "Dog": "🐶", "Horse": "🐴", "Cow": "🐮", "Pig": "🐷", "Chicken": "🐔", "Rabbit": "🐰", "Lion": "🦁", "Tiger": "🐯", "Elephant": "🐘", "Car": "🚗", "Bus": "🚌", "Bicycle": "🚲", "Motorcycle": "🏍️", "Train": "🚆", "Airplane": "✈️", "Boat": "⛵", "Truck": "🚚", "Taxi": "🚕", "Helicopter": "🚁", "House": "🏠", "School": "🏫", "Hospital": "🏥", "Office": "🏢", "Factory": "🏭", "Restaurant": "🍽️", "Hotel": "🏨", "Airport": "🛫", "Library": "📚", "Supermarket": "🛒", "Book": "📖", "Pen": "🖊️", "Pencil": "✏️", "Computer": "🖥️", "Laptop": "💻", "Phone": "📱", "Camera": "📷", "Television": "📺", "Clock": "🕐", "Keyboard": "⌨️", "Coffee": "☕", "Tea": "🍵", "Milk": "🥛", "Water": "💧", "Juice": "🧃", "Bread": "🍞", "Rice": "🍚", "Egg": "🥚", "Meat": "🥩", "Fish": "🐟", "Table": "🪑", "Chair": "🪑", "Bed": "🛏️", "Door": "🚪", "Window": "🪟", "Lamp": "💡", "Sofa": "🛋️", "Mirror": "🪞", "Cup": "🥤", "Bottle": "🍼", "Shirt": "👕", "T-shirt": "👕", "Pants": "👖", "Shoes": "👟", "Hat": "🧢", "Jacket": "🧥", "Dress": "👗", "Socks": "🧦", "Glasses": "👓", "Bag": "👜", "Sun": "☀️", "Moon": "🌙", "Star": "⭐", "Cloud": "☁️", "Rain": "🌧️", "Snow": "❄️", "Tree": "🌳", "Flower": "🌸", "Mountain": "⛰️", "River": "🏞️", "Doctor": "👨‍⚕️", "Teacher": "👩‍🏫", "Engineer": "👷", "Driver": "🚗", "Police": "👮", "Farmer": "👨‍🌾", "Chef": "👨‍🍳", "Worker": "👷", "Student": "🎒", "Manager": "👔"};
+const vocabularyIcons = {"Father": "👨", "Mother": "👩", "Brother": "👦", "Sister": "👧", "Grandfather": "👴", "Grandmother": "👵", "Uncle": "🧔", "Aunt": "👩", "Cousin": "🧑", "Baby": "👶", "Head": "🙂", "Eye": "👁️", "Ear": "👂", "Nose": "👃", "Mouth": "👄", "Hand": "✋", "Finger": "☝️", "Arm": "💪", "Leg": "🦵", "Foot": "🦶", "Kitchen": "🍳", "Bathroom": "🛁", "Bedroom": "🛌", "Garden": "🌷", "Garage": "🚗", "Balcony": "🏢", "Floor": "🟫", "Wall": "🧱", "Roof": "🏠", "Stairs": "🪜", "Plate": "🍽️", "Bowl": "🥣", "Spoon": "🥄", "Fork": "🍴", "Knife": "🔪", "Pan": "🍳", "Pot": "🍲", "Fridge": "🧊", "Oven": "♨️", "Stove": "🔥", "Toothbrush": "🪥", "Toothpaste": "🦷", "Soap": "🧼", "Towel": "🧖", "Shampoo": "🧴", "Comb": "💇", "Toilet": "🚽", "Shower": "🚿", "Sink": "🚰", "Bucket": "🪣", "Backpack": "🎒", "Notebook": "📓", "Ruler": "📏", "Eraser": "🩷", "Marker": "🖍️", "Scissors": "✂️", "Desk": "🗃️", "Board": "📋", "Lesson": "📖", "Homework": "📝", "Market": "🛍️", "Bank": "🏦", "Park": "🌳", "Beach": "🏖️", "Cinema": "🎬", "Museum": "🏛️", "Station": "🚉", "Bridge": "🌉", "Street": "🛣️", "Building": "🏢", "Bus stop": "🚏", "Ticket": "🎟️", "Passport": "🛂", "Suitcase": "🧳", "Map": "🗺️", "Key": "🔑", "Wallet": "👛", "Umbrella": "☂️", "Helmet": "⛑️", "Belt": "🧷", "Morning": "🌅", "Afternoon": "🌤️", "Evening": "🌇", "Night": "🌃", "Today": "📅", "Tomorrow": "➡️", "Yesterday": "⬅️", "Week": "📆", "Month": "🗓️", "Year": "📅", "Run": "🏃", "Walk": "🚶", "Jump": "🤾", "Swim": "🏊", "Read": "📚", "Write": "✍️", "Listen": "👂", "Speak": "🗣️", "Eat": "🍴", "Drink": "🥤"};
 
 function getOfflineImage(word) {
 
@@ -1846,22 +1863,42 @@ function createQuestions() {
    WRONG ANSWERS
 ===================================================== */
 
+/*
+   TỪ NHIỄU LUÔN LẤY TỪ:
+   - 100 từ mặc định
+   - TẤT CẢ từ người dùng đã thêm
+
+   Khi "HỌC TỪ CỦA TÔI" = BẬT:
+   - Câu hỏi CHỈ lấy từ người dùng đã thêm.
+   - Nhưng 3 đáp án nhiễu vẫn lấy từ cả 100 từ mặc định
+     và toàn bộ từ người dùng đã thêm.
+*/
+function getWrongAnswerPool() {
+
+    return [
+        ...defaultWords,
+        ...userWords.map(
+            item => item.word
+        )
+    ];
+
+}
+
 function getWrongAnswers(
     correctWord
 ) {
 
-
     let possible =
-        getAllWords()
+        getWrongAnswerPool()
             .filter(
                 word =>
-                    word !== correctWord
+                    word.toLowerCase()
+                    !==
+                    correctWord.toLowerCase()
             );
-
 
     possible =
         shuffle(possible);
-
 
     return possible.slice(
         0,
@@ -2462,6 +2499,69 @@ function toggleOrderMode() {
    ORDER BUTTON
 ===================================================== */
 
+function toggleMyWordsMode() {
+
+    if (!myWordsMode && userWords.length === 0) {
+
+        alert(
+            "Bạn chưa có từ nào trong “TỪ CỦA TÔI”. Hãy thêm từ trước nhé!"
+        );
+
+        return;
+
+    }
+
+    myWordsMode = !myWordsMode;
+
+    localStorage.setItem(
+        "myWordsMode",
+        myWordsMode
+    );
+
+    updateMyWordsButton();
+
+    currentIndex = 0;
+    score = 0;
+    correctCount = 0;
+
+    document.getElementById("score").textContent = "0";
+    document.getElementById("correctCount").textContent = "0";
+
+    createQuestions();
+    loadQuestion();
+
+}
+
+function updateMyWordsButton() {
+
+    const button =
+        document.getElementById(
+            "myWordsModeButton"
+        );
+
+    if (!button) return;
+
+    if (myWordsMode) {
+
+        button.textContent =
+            "📚 HỌC TỪ CỦA TÔI: BẬT";
+
+        button.style.background = "#075d79";
+        button.style.borderColor = "#00dfff";
+
+    } else {
+
+        button.textContent =
+            "📚 HỌC TỪ CỦA TÔI: TẮT";
+
+        button.style.background = "#0c2538";
+        button.style.borderColor = "#1685a8";
+
+    }
+
+}
+
+
 function updateOrderButton() {
 
 
@@ -3029,6 +3129,22 @@ function deleteWord(index) {
 
     openWordList();
 
+    if (
+        myWordsMode &&
+        userWords.length === 0
+    ) {
+
+        myWordsMode = false;
+
+        localStorage.setItem(
+            "myWordsMode",
+            "false"
+        );
+
+        updateMyWordsButton();
+
+    }
+
 
     currentIndex = 0;
 
@@ -3122,6 +3238,8 @@ window.onclick =
 // Dữ liệu từ phiên bản cũ cũng được đọc tự động ở phần USER WORDS.
 
 updateOrderButton();
+
+updateMyWordsButton();
 
 createQuestions();
 
